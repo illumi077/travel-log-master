@@ -12,7 +12,9 @@ const logs = require('./api/logs');
 
 const app = express();
 
-app.enable('trust proxy'); // needed for rate limiting by Client IP
+if (process.env.NODE_ENV === 'production') {
+  app.enable('trust proxy');
+}
 
 mongoose.connect(process.env.DATABASE_URL);
 

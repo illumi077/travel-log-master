@@ -39,6 +39,10 @@ const logEntrySchema = new Schema({
     required: true,
     type: Date,
   },
+  isPublic: {
+    type: Boolean,
+    default: false,
+  },
 }, {
   timestamps: true,
 });
